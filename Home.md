@@ -1,1 +1,6 @@
-Welcome to the legato wiki!
+It's important to understand how to get an OAuth2 access token, as it's required by the V3 Google Analytic API.
+
+[Getting an OAuth2 Access Token](https://github.com/tpitale/legato/wiki/OAuth2-and-Google)
+
+After that, check out the [Quick Start Guide](https://github.com/tpitale/legato/wiki/Quick-Start)
+
