@@ -1,5 +1,17 @@
-1. [Getting an OAuth2 Token](https://github.com/tpitale/legato/wiki/OAuth2-and-Google)
-2. Create a Model
+1. Install gems
+
+        > gem install legato
+
+2. Start irb
+
+        > irb
+
+3. Require gems
+
+        require 'legato'
+
+4. [Get an OAuth2 Token](https://github.com/tpitale/legato/wiki/OAuth2-and-Google)
+5. Create a Model
 
         class Exit
           extend Legato::Model
@@ -8,14 +20,14 @@
           dimensions :browser
         end
 
-3. Create a User
+6. Create a User
 
         user = Legato::User.new(access_token) # access_token from step #1
 
-4. Select a Profile
+7. Select a Profile
 
         profile = user.profiles.first
 
-5. Query for Results
+8. Query for Results
 
         profile.exit.each {|result| p result}
