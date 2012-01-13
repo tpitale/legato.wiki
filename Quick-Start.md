@@ -8,5 +8,10 @@
           dimensions :browser
         end
 
-3. Select a Profile
-4. Query for Results
+3. Create a User
+
+        user = Legato::User.new(access_token) # access_token from step #1
+
+4. Select a Profile
+
+5. Query for Results
