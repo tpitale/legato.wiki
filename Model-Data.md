@@ -4,7 +4,7 @@ There are ever-changing stipulations which describe the number of metrics and di
 
 For example, "pageviews" is a metric. It's a count of pageviews over a given period of time. And something like "page_path" is a dimension. If you include both, you get something that equates to "pageviews per path over a given time period".
 
-## Basic Model ##
+## Simple Model ##
 
 Here's an example of getting a page model to represent pageviews per page path.
 
@@ -15,4 +15,4 @@ Here's an example of getting a page model to represent pageviews per page path.
       dimensions :page_path
     end
 
-Next, learn how to user [Query Parameters](https://github.com/tpitale/legato/wiki/Query-Parameters) and then how to [Filter your data](https://github.com/tpitale/legato/wiki/Filtering).
+Next, learn how to use [Query Parameters](https://github.com/tpitale/legato/wiki/Query-Parameters) and then how to [Filter your data](https://github.com/tpitale/legato/wiki/Filtering).
