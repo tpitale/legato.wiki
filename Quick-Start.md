@@ -14,4 +14,8 @@
 
 4. Select a Profile
 
+        profile = user.profiles.first
+
 5. Query for Results
+
+        profile.exit.each {|result| p result}
