@@ -22,7 +22,7 @@
 
 6. Create a User
 
-        user = Legato::User.new(access_token) # access_token from step #1
+        user = Legato::User.new(access_token) # access_token from step #4
 
 7. Select a Profile
 
