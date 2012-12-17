@@ -10,7 +10,7 @@
 
         require 'legato'
 
-4. [Get an OAuth2 Token](https://github.com/tpitale/legato/wiki/OAuth2-and-Google)
+4. [Get an OAuth2 Token](https://github.com/tpitale/legato/wiki/OAuth2-and-Google). Make sure to use the scope https://www.googleapis.com/auth/analytics.readonly.
 5. Create a Model
 
         class Exit
