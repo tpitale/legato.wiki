@@ -9,3 +9,10 @@
 ### Using #results for parameters ###
 
     Exit.results(profile, :start_date => 10.days.ago, :end_date => 1.day.ago) # using ActiveSupport
+
+### Sorting ###
+
+    # Sorts results in reverse-chronological order.
+    # Assumes our Exit class has:
+    #     dimensions :date, :hour
+    Exit.results(profile, :sort => ['-date', '-hour'])
