@@ -18,9 +18,11 @@ Assuming your application will simply use Google Analytics, the following are in
 
 ## Generate token
 
-The following are instructions about how to generate the auth code you will need  in your final application.  First install `oauth2`.
+The following are instructions about how to generate the auth code you will need in your final application.  First install `oauth2`.
 
     $ gem install oauth2
+
+We will store the secure keys in environment variables as this is a good practice for your application, but it would be trivial to use a configuration file if that is your preference.
 
     $ export LEGATO_OAUTH_CLIENT_ID='your_client_id_from above'
     $ export LEGATO_OAUTH_SECRET_KEY='your_secret_key_from above'
