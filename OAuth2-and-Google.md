@@ -1,6 +1,6 @@
 # Getting an OAuth
 
-Assuming your application will simply use one account to access Google Analytics, the following are instructions on how to generate a read-only OAuth token for access to Google.
+Assuming your application will simply use Google Analytics, the following are instructions on how to generate a read-only OAuth token for access to Google.
 
 ## Registering for API Access with Google OAuth
 
@@ -20,9 +20,7 @@ Assuming your application will simply use one account to access Google Analytics
 
 The following are instructions about how to generate the auth code you will need  in your final application.  First install `oauth2`.
 
-    $ gem install oath2
-
-Set some environment variables, as this will be helpful in your application.
+    $ gem install oauth2
 
     $ export LEGATO_OAUTH_CLIENT_ID='your_client_id_from above'
     $ export LEGATO_OAUTH_SECRET_KEY='your_secret_key_from above'
@@ -30,6 +28,7 @@ Set some environment variables, as this will be helpful in your application.
 Start up the Ruby console
 
      $ irb
+     > require 'oauth2'
 
 Create an OAuth client object
 
