@@ -85,4 +85,4 @@ Now we have all the parts we need for the application, so you can include this c
       :redirect_uri => 'http://localhost',
       :access_type => 'offline'
     })
-    access_token = OAuth2::AccessToken.from_hash 2client, {:access_token => token}
+    access_token = OAuth2::AccessToken.from_hash client, {:access_token => token}
