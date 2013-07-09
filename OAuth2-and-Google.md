@@ -2,6 +2,8 @@
 
 Assuming your application will simply use Google Analytics, the following are instructions on how to generate a read-only OAuth token for access to Google.
 
+There are two main types of access--one prompts the user for authorization in-browser, and expires after an hour (but can be renewed). The other only uses your account, but it does not require in-browser authorization and never expires. This is called a service account, and is discussed at the bottom of this page. 
+
 ## Registering for API Access with Google OAuth
 
 * Go to the [Google API Console](https://code.google.com/apis/console/)
@@ -86,3 +88,51 @@ Now we have all the parts we need for the application, so you can include this c
       :access_type => 'offline'
     })
     access_token = OAuth2::AccessToken.from_hash client, {:access_token => token}
+
+
+# Service Accounts
+
+## Registering for API Access
+
+* Go to the [Google API Console](https://code.google.com/apis/console/)
+* Create a new Project and name it accordingly
+* Turn on the **Google Analytics** access
+* Click **API Access** in the left column
+* Click **Create an OAuth**
+    * Enter a product name, and add an optional logo
+    * Click next
+    * Select Service Account
+    * Click create client id
+* Download the private key, and keep it somewhere safe
+* Note the @developer.gserviceaccount.com email address that is displayed under the **Service account** section of the page.
+* Go to Google Analytics
+* Click Admin
+* Click the Users tab
+* Add a new user with that email address.
+
+## Application Code
+
+The OAuth2 gem does not easily support using private keys, so we will use the Google API Client gem to help. In your Gemfile:
+
+    gem google-api-client
+
+Then use the following code to create a Legato user, replacing the capitalized strings as appropriate:
+
+```
+require 'google/api_client'
+
+def service_account_user(scope="https://www.googleapis.com/auth/analytics.readonly")
+   client = Google::APIClient.new
+   key = Google::APIClient::PKCS12.load_key("YOUR_PRIVATE_KEY_FILENAME", "notasecret")
+   service_account = Google::APIClient::JWTAsserter.new("YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com", scope, key)
+   client.authorization = service_account.authorize
+   oauth_client = OAuth2::Client.new("", "", {
+      :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
+      :token_url => 'https://accounts.google.com/o/oauth2/token'
+   })
+   token = OAuth2::AccessToken.new(oauth_client, client.authorization.access_token)
+   Legato::User.new(token)
+end
+```
+
+For more details refer to [Issue 32](https://github.com/tpitale/legato/issues/32).
