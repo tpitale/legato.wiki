@@ -1,5 +1,3 @@
-## Filtering ##
-
 Create named filters to wrap query filters.
 
 Here's what google has to say: http://code.google.com/apis/analytics/docs/gdata/v3/reference.html#filters
@@ -8,19 +6,21 @@ Here's what google has to say: http://code.google.com/apis/analytics/docs/gdata/
 
 Return entries with exits counts greater than or equal to 2000
 
-    filter :high_exits, lambda {gte(:exits, 2000)}
+    filter :high_exits, &-> {gte(:exits, 2000)}
+
+*&-> stand for &lambda*
 
 Return entries with pageview metric less than or equal to 200
 
-    filter :low_pageviews, lambda {lte(:pageviews, 200)}
+    filter :low_pageviews, &-> {lte(:pageviews, 200)}
 
 Filters with dimensions
 
-    filter :for_browser, lambda {|browser| matches(:broswer, browser)}
+    filter :for_browser, &-> {|browser| matches(:broswer, browser)}
 
 Filters with OR
 
-    filter :browsers, lambda {|*browsers| browsers.map {|browser| matches(:broswer, browser)}}
+    filter :browsers, &-> {|*browsers| browsers.map {|browser| matches(:broswer, browser)}}
 
 
 ## Using and Chaining Filters ##
@@ -49,7 +49,7 @@ Be sure to pass the appropriate number of arguments matching the lambda for your
 
 For a filter defined like this:
 
-    filter :browsers, lambda {|*browsers| browsers.map {|browser| matches(:broswer, browser)}}
+    filter :browsers, &-> {|*browsers| browsers.map {|browser| matches(:broswer, browser)}}
 
 We can use it like this, passing any number of arguments:
 
