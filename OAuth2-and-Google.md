@@ -61,34 +61,35 @@ Get out of the Ruby console, and set the new auth code in an environment variabl
 
 Now we have all the parts we need for the application, so you can include this code in your application.
 
-    client = OAuth2::Client.new(ENV['LEGATO_OAUTH_CLIENT_ID'], ENV['LEGATO_OAUTH_SECRET_KEY'], {
-      :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
-      :token_url => 'https://accounts.google.com/o/oauth2/token'
-    })
-    client.auth_code.authorize_url({
-      :scope => 'https://www.googleapis.com/auth/analytics.readonly',
-      :redirect_uri => 'http://localhost',
-      :access_type => 'offline'
-    })
-    access_token = client.auth_code.get_token(ENV['LEGATO_OAUTH_AUTH_CODE'], :redirect_uri => 'http://localhost')
+```ruby
+client = OAuth2::Client.new(ENV['LEGATO_OAUTH_CLIENT_ID'], ENV['LEGATO_OAUTH_SECRET_KEY'], {
+  :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
+  :token_url => 'https://accounts.google.com/o/oauth2/token'
+})
+client.auth_code.authorize_url({
+  :scope => 'https://www.googleapis.com/auth/analytics.readonly',
+  :redirect_uri => 'http://localhost',
+  :access_type => 'offline'
+})
+access_token = client.auth_code.get_token(ENV['LEGATO_OAUTH_AUTH_CODE'], :redirect_uri => 'http://localhost')
 
-    response_json = access_token.get('https://www.googleapis.com/analytics/v3/management/accounts').body
-  
-    JSON.parse(response_json)
+response_json = access_token.get('https://www.googleapis.com/analytics/v3/management/accounts').body
+
+JSON.parse(response_json)
 
 ## Or if you have already gathered and saved the access token earlier
-    token = 'A_TOKEN_I_ALREADY_HAVE'
-    client = OAuth2::Client.new(ENV['LEGATO_OAUTH_CLIENT_ID'], ENV['LEGATO_OAUTH_SECRET_KEY'], {
-      :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
-      :token_url => 'https://accounts.google.com/o/oauth2/token'
-    })
-    client.auth_code.authorize_url({
-      :scope => 'https://www.googleapis.com/auth/analytics.readonly',
-      :redirect_uri => 'http://localhost',
-      :access_type => 'offline'
-    })
-    access_token = OAuth2::AccessToken.from_hash client, {:access_token => token}
-
+token = 'A_TOKEN_I_ALREADY_HAVE'
+client = OAuth2::Client.new(ENV['LEGATO_OAUTH_CLIENT_ID'], ENV['LEGATO_OAUTH_SECRET_KEY'], {
+  :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
+  :token_url => 'https://accounts.google.com/o/oauth2/token'
+})
+client.auth_code.authorize_url({
+  :scope => 'https://www.googleapis.com/auth/analytics.readonly',
+  :redirect_uri => 'http://localhost',
+  :access_type => 'offline'
+})
+access_token = OAuth2::AccessToken.from_hash client, {:access_token => token}
+```
 
 # Service Accounts
 
@@ -118,7 +119,7 @@ The OAuth2 gem does not easily support using private keys, so we will use the Go
 
 Then use the following code to create a Legato user, replacing the capitalized strings as appropriate:
 
-```
+```ruby
 require 'google/api_client'
 
 def service_account_user(scope="https://www.googleapis.com/auth/analytics.readonly")
