@@ -36,18 +36,22 @@ Start up the Ruby console
 
 Create an OAuth client object
 
-    > client = OAuth2::Client.new(ENV['LEGATO_OAUTH_CLIENT_ID'], ENV['LEGATO_OAUTH_SECRET_KEY'], {
-    >   :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
-    >   :token_url => 'https://accounts.google.com/o/oauth2/token'
-    > })
+```ruby
+client = OAuth2::Client.new(ENV['LEGATO_OAUTH_CLIENT_ID'], ENV['LEGATO_OAUTH_SECRET_KEY'], {
+  :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
+  :token_url => 'https://accounts.google.com/o/oauth2/token'
+})
+```
 
 Create the authorize URL.
 
-    > client.auth_code.authorize_url({
-    >   :scope => 'https://www.googleapis.com/auth/analytics.readonly',
-    >   :redirect_uri => 'http://localhost',
-    >   :access_type => 'offline'
-    > })
+```ruby
+client.auth_code.authorize_url({
+  :scope => 'https://www.googleapis.com/auth/analytics.readonly',
+  :redirect_uri => 'http://localhost',
+  :access_type => 'offline'
+})
+```
 
 The above will output a URL string.  Copy this and **go to it in your browser**.  Google will ask you to authorize this new token.  Then it will take you to a URL like the following, and you should copy the `your_new_auth_code` part.
 
