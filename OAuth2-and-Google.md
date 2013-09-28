@@ -129,7 +129,10 @@ Then use the following code to create a Legato user, replacing the capitalized s
 require 'google/api_client'
 
 def service_account_user(scope="https://www.googleapis.com/auth/analytics.readonly")
-   client = Google::APIClient.new
+   client = Google::APIClient.new(
+     :application_name => "pt-ga",
+     :application_version => "1.0"
+   )
    key = Google::APIClient::PKCS12.load_key("YOUR_PRIVATE_KEY_FILENAME", "notasecret")
    service_account = Google::APIClient::JWTAsserter.new("YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com", scope, key)
    client.authorization = service_account.authorize
