@@ -97,8 +97,6 @@ access_token = OAuth2::AccessToken.from_hash client, {:access_token => token}
 
 # Service Accounts
 
-More info on [service accounts](https://developers.google.com/console/help/?csw=1#service_accounts).
-
 ## Registering for API Access
 
 * Go to the [Google API Console](https://code.google.com/apis/console/)
@@ -116,6 +114,8 @@ More info on [service accounts](https://developers.google.com/console/help/?csw=
 * Click Admin
 * Click the Users tab
 * Add a new user with that email address.
+
+More info on [service accounts](https://developers.google.com/console/help/?csw=1#service_accounts).
 
 ## Application Code
 
