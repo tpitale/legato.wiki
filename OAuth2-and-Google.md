@@ -130,8 +130,8 @@ require 'google/api_client'
 
 def service_account_user(scope="https://www.googleapis.com/auth/analytics.readonly")
    client = Google::APIClient.new(
-     :application_name => "pt-ga",
-     :application_version => "1.0"
+     :application_name => "SOME_STRING",
+     :application_version => "SOME_NUMBER"
    )
    key = Google::APIClient::PKCS12.load_key("YOUR_PRIVATE_KEY_FILENAME", "notasecret")
    service_account = Google::APIClient::JWTAsserter.new("YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com", scope, key)
