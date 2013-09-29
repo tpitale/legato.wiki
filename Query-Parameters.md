@@ -28,9 +28,9 @@ Given the following dimension-less class:
 Then the results collection will contain a single aggregate value representing all days within the specified time range:
 
     results = Visitor.results(profile, :start_date => 8.days.ago, :end_date => 1.day.ago)
-    results.collection.count
+    results.count
     => 1
-    results.collection.first
+    results.first
     => #<OpenStruct visitors="100", percentNewVisits="XX.XX">
 
 
@@ -45,9 +45,9 @@ But, given the following class with [date dimension](https://developers.google.c
 Then the results collection will contain one item per each day in the specified range:
 
     results = Visitor.results(profile, :start_date => 8.days.ago, :end_date => 1.day.ago)
-    results.collection.count
+    results.count
     => 8
-    results.collection.first
+    results.first
     => #<OpenStruct date="YYYYMMDD", visitors="12", percentNewVisits="XX.XX">
 
-And you can loop through the collection without making any additional API requests.
+And you can loop through the results without making any additional API requests.
