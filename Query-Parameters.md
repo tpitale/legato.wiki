@@ -8,7 +8,8 @@
 
 ### Using #results for parameters ###
 
-    Exit.results(profile, :start_date => 10.days.ago, :end_date => 1.day.ago) # using ActiveSupport
+    results = Exit.results(profile, :start_date => 10.days.ago, :end_date => 1.day.ago) # using ActiveSupport
+    collection = results.collection
 
 ### Sorting ###
 
