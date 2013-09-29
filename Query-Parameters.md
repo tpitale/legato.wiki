@@ -10,6 +10,8 @@
 
     results = Exit.results(profile, :start_date => 10.days.ago, :end_date => 1.day.ago) # using ActiveSupport
 
+The results collection (actually a Query, for chaining) includes [Enumerable](http://ruby-doc.org/core-1.9.3/Enumerable.html)
+
 ### Sorting ###
 
     # Sorts results in reverse-chronological order.
@@ -25,7 +27,7 @@ Given the following dimension-less class:
       metrics :visitors, :percent_new_visits
     end
 
-Then the results collection will contain a single aggregate value representing all days within the specified time range:
+Then the results will contain a single aggregate value representing all days within the specified time range:
 
     results = Visitor.results(profile, :start_date => 8.days.ago, :end_date => 1.day.ago)
     results.count
