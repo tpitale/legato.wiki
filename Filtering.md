@@ -25,7 +25,7 @@ Filters with OR
 
 ## Using and Chaining Filters ##
 
-Pass the profile as the first or last parameter into any filter.
+Pass the profile as the **first** or **last** parameter into any filter.
 
     Exit.for_browser("Safari", profile)
 
