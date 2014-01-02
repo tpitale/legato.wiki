@@ -42,5 +42,6 @@ The `results` method accepts a number of options:
 * `start_date`
 * `end_date`
 * `limit`
+* `offset`
 * `sort`, for reverse sort, pass a string value with a `-` as the first character e.g., `'-pageviews'`.
 
