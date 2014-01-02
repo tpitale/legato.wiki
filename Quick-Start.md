@@ -31,3 +31,8 @@
 8. Query for Results
 
         profile.exit.each {|result| p result}
+
+It's important to note that the method name `exit` comes from the model name `Exit` above. This is a shortcut. It's preferable to use the model class directly.
+
+        Exit.results(profile).each {|result| p result}
+
