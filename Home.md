@@ -1,7 +1,6 @@
-It's important to understand how to get an OAuth2 access token, as it's required by the V3 Google Analytic API.
+It's important to understand how to get an OAuth2 access token, as it's required by the V3 Google Analytic API. [Getting an OAuth2 Access Token](https://github.com/tpitale/legato/wiki/OAuth2-and-Google)
 
-[Getting an OAuth2 Access Token](https://github.com/tpitale/legato/wiki/OAuth2-and-Google)
-Of, if you're building a service application that doesn't need to authenticate external clients, you can use [Service Accounts](https://github.com/tpitale/legato/wiki/OAuth2-and-Google#service-accounts).
+Or, if you're building a service application that doesn't need to authenticate external clients, you can use [Service Accounts](https://github.com/tpitale/legato/wiki/OAuth2-and-Google#service-accounts).
 
 After that, check out the [Quick Start Guide](https://github.com/tpitale/legato/wiki/Quick-Start)
 
