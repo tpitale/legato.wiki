@@ -35,4 +35,12 @@
 
 It's important to note that the method name `exit` comes from the model name `Exit` above. This is a shortcut. It's preferable to use the model class directly.
 
+9. Options
+
+The `results` method accepts a number of options:
+
+* `start_date`
+* `end_date`
+* `limit`
+* `sort`, for reverse sort, pass a string value with a `-` as the first character e.g., `'-pageviews'`.
 
