@@ -4,6 +4,8 @@ Or, if you're building a service application that doesn't need to authenticate e
 
 After that, check out the [Quick Start Guide](https://github.com/tpitale/legato/wiki/Quick-Start)
 
+To help with this process, with have a new [Legato CLI for IRB](https://github.com/tpitale/legato/wiki/Legato-and-IRB)
+
 Then it's good to learn about the [Management APIs for Accounts, WebProperties, and Profiles](https://github.com/tpitale/legato/wiki/Management:-Accounts,-WebProperties,-Profiles)
 
 Once that's in hand, you can start modeling your data. Read what Google has on [Metrics and Dimensions](http://code.google.com/apis/analytics/docs/gdata/dimsmets/dimsmets.html). Then go ahead and [Model](https://github.com/tpitale/legato/wiki/Model-Data) away!
