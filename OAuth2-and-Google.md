@@ -1,4 +1,4 @@
-# Getting an OAuth
+# Getting an OAuth2 Token
 
 Assuming your application will simply use Google Analytics, the following are instructions on how to generate a read-only OAuth token for access to Google.
 
