@@ -1,0 +1,1 @@
+The Management API also provides methods for listing Goals and Segments for use in building queries for the Reporting API.
