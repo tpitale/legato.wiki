@@ -97,6 +97,8 @@ access_token = OAuth2::AccessToken.from_hash client, {:access_token => token}
 
 # Service Accounts
 
+**Note**: Service accounts only work for Google Apps accounts. With a regular @gmail.com google account, you'll need an "Installed Application". To make this easier, some folks have created [google-oauth2-installed](https://github.com/carnesmedia/google-oauth2-installed).
+
 ## Registering for API Access
 
 * Go to the [Google API Console](https://code.google.com/apis/console/)
