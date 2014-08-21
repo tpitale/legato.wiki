@@ -131,19 +131,22 @@ Then use the following code to create a Legato user, replacing the capitalized s
 require 'google/api_client'
 
 def service_account_user(scope="https://www.googleapis.com/auth/analytics.readonly")
-   client = Google::APIClient.new(
-     :application_name => "SOME_STRING",
-     :application_version => "SOME_NUMBER"
-   )
-   key = Google::APIClient::PKCS12.load_key("YOUR_PRIVATE_KEY_FILENAME", "notasecret")
-   service_account = Google::APIClient::JWTAsserter.new("YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com", scope, key)
-   client.authorization = service_account.authorize
-   oauth_client = OAuth2::Client.new("", "", {
-      :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
-      :token_url => 'https://accounts.google.com/o/oauth2/token'
-   })
-   token = OAuth2::AccessToken.new(oauth_client, client.authorization.access_token)
-   Legato::User.new(token)
+  client = Google::APIClient.new(
+    :application_name => "SOME_STRING",
+    :application_version => "SOME_NUMBER"
+  )
+  key = Google::APIClient::PKCS12.load_key("YOUR_PRIVATE_KEY_FILENAME", "notasecret")
+  service_account = Google::APIClient::JWTAsserter.new("YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com", scope, key)
+  client.authorization = service_account.authorize
+  oauth_client = OAuth2::Client.new("", "", {
+    :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
+    :token_url => 'https://accounts.google.com/o/oauth2/token'
+  })
+  token = OAuth2::AccessToken.new(oauth_client, client.authorization.access_token, expires_in: 1.hour)
+  user = Legato::User.new(token)
+
+  # after an hour or so
+  user.access_token.expired?
 end
 ```
 
