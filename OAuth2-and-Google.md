@@ -2,7 +2,7 @@
 
 Assuming your application will simply use Google Analytics, the following are instructions on how to generate a read-only OAuth token for access to Google.
 
-There are two main types of access--one prompts the user for authorization in-browser, and expires after an hour (but can be renewed). The other only uses your account, but it does not require in-browser authorization and never expires. This is called a service account, and is discussed at the bottom of this page. 
+There are two main types of access--one prompts the user for authorization in-browser, and expires after an hour (but can be renewed). The other only uses your account, but it does not require in-browser authorization and expires after an hour. This is called a service account, and is discussed at the bottom of this page. 
 
 ## Registering for API Access with Google OAuth
 
