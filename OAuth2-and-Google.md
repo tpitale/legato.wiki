@@ -1,8 +1,8 @@
 # Getting an OAuth2 Token
 
-Assuming your application will simply use Google Analytics, the following are instructions on how to generate a read-only OAuth token for access to Google.
+Assuming your application will simply use Google Analytics, the following are instructions on how to generate a read-only OAuth token for access to Google for use in your testing. Any code you build will have to handle generating and storing this access token. **Note:** I would advise reading up on how OAuth2 works before starting work. *This is only a brief introduction*.
 
-There are two main types of access--one prompts the user for authorization in-browser, and expires after an hour (but can be renewed). The other only uses your account, but it does not require in-browser authorization and expires after an hour. This is called a service account, and is discussed at the bottom of this page. 
+There are two main types of access--one prompts the user for authorization in-browser, and expires after an hour (but can be renewed). The other only uses your account, but it does not require in-browser authorization and expires after an hour. This is called a *service account*, and is discussed at the *bottom* of this page.
 
 ## Registering for API Access with Google OAuth
 
@@ -57,11 +57,11 @@ The above will output a URL string.  Copy this and **go to it in your browser**.
 
     http://localhost/?code=your_new_auth_code
 
-Get out of the Ruby console, and set the new auth code in an environment variable.
+Get out of the Ruby console, and set the new auth code in an environment variable. This is *only good for a single use*.
 
     $ export LEGATO_OAUTH_AUTH_CODE='your_new_auth_code_from above'
 
-## Final code in your application
+## Generate the Access Token (good for 30 minutes)
 
 Now we have all the parts we need for the application, so you can include this code in your application.
 
