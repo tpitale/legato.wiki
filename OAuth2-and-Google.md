@@ -123,27 +123,33 @@ More info on [service accounts](https://developers.google.com/console/help/?csw=
 
 The OAuth2 gem does not easily support using private keys, so we will use the Google API Client gem to help. In your Gemfile:
 
-    gem google-api-client
+    gem 'signet'
 
 Then use the following code to create a Legato user, replacing the capitalized strings as appropriate:
 
 ```ruby
-require 'google/api_client'
+require 'signet/oauth_2/client'
 
-def service_account_user(scope="https://www.googleapis.com/auth/analytics.readonly")
-  client = Google::APIClient.new(
-    :application_name => "SOME_STRING",
-    :application_version => "SOME_NUMBER"
-  )
-  key = Google::APIClient::PKCS12.load_key("YOUR_PRIVATE_KEY_FILENAME", "notasecret")
-  service_account = Google::APIClient::JWTAsserter.new("YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com", scope, key)
-  client.authorization = service_account.authorize
-  oauth_client = OAuth2::Client.new("", "", {
-    :authorize_url => 'https://accounts.google.com/o/oauth2/auth',
-    :token_url => 'https://accounts.google.com/o/oauth2/token'
+def service_account_user(scope = 'https://www.googleapis.com/auth/analytics.readonly')
+  key         = OpenSSL::PKCS12.new(File.read('YOUR_PRIVATE_KEY_FILENAME'), 'notasecret').key
+  auth_client = Signet::OAuth2::Client.new(
+                  token_credential_uri: 'https://accounts.google.com/o/oauth2/token',
+                  audience: 'https://accounts.google.com/o/oauth2/token',
+                  scope: scope,
+                  issuer: 'YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com',
+                  signing_key: key,
+                  sub: 'YOUR_API_EMAIL_ADDRESS@developer.gserviceaccount.com')
+
+  access_token = auth_client.fetch_access_token!
+
+  oauth_client = OAuth2::Client.new('', '', {
+    authorize_url: 'https://accounts.google.com/o/oauth2/auth',
+    token_url: 'https://accounts.google.com/o/oauth2/token'
   })
-  token = OAuth2::AccessToken.new(oauth_client, client.authorization.access_token, expires_in: 1.hour)
-  user = Legato::User.new(token)
+
+  token = OAuth2::AccessToken.new(oauth_client, access_token['access_token'], expires_in: access_token['expires_in'])
+
+  user  = Legato::User.new(token)
 
   # after an hour or so
   user.access_token.expired?
@@ -151,3 +157,4 @@ end
 ```
 
 For more details refer to [Issue 32](https://github.com/tpitale/legato/issues/32).
+And more recently: [Issue 90](https://github.com/tpitale/legato/issues/90).
