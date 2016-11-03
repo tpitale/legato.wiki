@@ -156,5 +156,7 @@ def service_account_user(scope = 'https://www.googleapis.com/auth/analytics.read
 end
 ```
 
+If you download the JSON file instead of the P12 file, you can replace the key line `OpenSSL::PKCS12 …` with `key = OpenSSL::PKey::RSA.new(private_key)` where `private_key` comes from the JSON private key value.
+
 For more details refer to [Issue 32](https://github.com/tpitale/legato/issues/32).
 And more recently: [Issue 90](https://github.com/tpitale/legato/issues/90).
