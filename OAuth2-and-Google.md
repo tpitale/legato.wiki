@@ -110,7 +110,7 @@ access_token = OAuth2::AccessToken.from_hash client, {:access_token => token}
     * Click next
     * Select Service Account
     * Click create client id
-* Download the private key, and keep it somewhere safe
+* Download the P12 private key, and keep it somewhere safe
 * Note the @developer.gserviceaccount.com email address that is displayed under the **Service account** section of the page.
 * Go to Google Analytics
 * Click Admin
